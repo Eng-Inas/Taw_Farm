@@ -51,7 +51,7 @@ jobs:
       - name: Export debug APK
         run: |
           mkdir -p taw-farm/build
-          godot --headless --path taw-farm \
+          godot --headless --verbose --path taw-farm \
             --export-debug "Android" taw-farm/build/Taw-Farm.apk
 
       - name: Upload APK
