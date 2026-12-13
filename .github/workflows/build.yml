@@ -47,11 +47,17 @@ jobs:
           mkdir -p "$HOME/.config/godot"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
             "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/taw-farm-debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          printf 'GODOT_ANDROID_KEYSTORE_DEBUG_PATH=%s\nGODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey\nGODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android\n' \
+            "$RUNNER_TEMP/taw-farm-debug.keystore" >> "$GITHUB_ENV"
 
       - name: Export debug APK
         run: |
           mkdir -p taw-farm/build
-          godot --headless --verbose --path taw-farm \
+          godot --headless --path taw-farm \
             --export-debug "Android" taw-farm/build/Taw-Farm.apk
 
       - name: Upload APK
