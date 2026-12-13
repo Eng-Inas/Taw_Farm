@@ -31,7 +31,9 @@ assets/fonts/        حطي هنا خط عربي (مثلاً Cairo) وفعّلي
 - [ ] اختبريها مع ١٠–٢٠ طفل حقيقي قبل ما تزودي محتوى.
 
 ## البناء لأندرويد
-Project ← Install Android Build Template ← Export ← Android (محتاجة JDK + Android SDK حسب دليل Godot).
+ملف `export_presets.cfg` يعرّف إعداد Android. عند تشغيل workflow **Build Android APK** من تبويب Actions، نزّلي الملف `Taw-Farm-Android-APK` من صفحة التشغيل. هذا إصدار تجريبي موقّع بمفتاح debug للاختبار، وليس جاهزًا للنشر على Google Play.
+
+للبناء محليًا، ثبّتي Godot 4.3، قوالب التصدير، JDK 17 وAndroid SDK (Platform 34 وBuild Tools 34.0.0 وNDK 23.2.8568313 وCMake 3.10.2.4988404)، ثم صدّري Android باسم `build/Taw-Farm.apk`.
 
 ## الترخيص
 اختاري الترخيص قبل النشر العام (مثلاً MIT للكود، وحقوق محفوظة للرسومات).
