@@ -56,6 +56,9 @@ jobs:
 
       - name: Export debug APK
         run: |
+          printf 'extends SceneTree\nfunc _initialize():\n\tprint("ETC2/ASTC import: ", ProjectSettings.get_setting("rendering/textures/vram_compression/import_etc2_astc"))\n\tquit()\n' \
+            > "$RUNNER_TEMP/check_android_setting.gd"
+          godot --headless --path taw-farm --script "$RUNNER_TEMP/check_android_setting.gd"
           mkdir -p taw-farm/build
           godot --headless --path taw-farm \
             --export-debug "Android" taw-farm/build/Taw-Farm.apk
